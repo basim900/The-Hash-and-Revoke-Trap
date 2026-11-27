@@ -6,9 +6,23 @@ import * as jose from 'jose';
 
 const require = createRequire(import.meta.url);
 const jwt = require('jsonwebtoken');
+const { keccak256 } = require('js-sha3');
 
 const tsvPath = process.argv[2] || './vectors/ed25519_vectors.tsv';
 const rows = fs.readFileSync(tsvPath, 'utf8').trim().split('\n').map(l => l.split('\t'));
+
+// Compute Keccak-256 registry distinctness & bypass across the 16-member Ed25519 classes
+const origRows = rows.filter(r => r[3] === 'original');
+const mutRows = rows.filter(r => r[3] === 'trailing_bits');
+const classRows = rows.filter(r => r[3] === 'original' || r[3] === 'trailing_bits');
+const origNaiveKeccak = new Set(origRows.map(r => keccak256(r[4])));
+const origCanonKeccak = new Set(origRows.map(r => keccak256(r[4].slice(0, r[4].lastIndexOf('.')))));
+const keccakStats = {
+  class_members: classRows.length,
+  distinct_keccak256: new Set(classRows.map(r => keccak256(r[4]))).size,
+  naive_bypass_keccak256: mutRows.filter(r => !origNaiveKeccak.has(keccak256(r[4]))).length,
+  canonical_bypass_keccak256: mutRows.filter(r => !origCanonKeccak.has(keccak256(r[4].slice(0, r[4].lastIndexOf('.'))))).length,
+};
 
 const joseKeys = {};
 const pemMap = {};
@@ -56,4 +70,4 @@ for (const [name, verify] of Object.entries(libs)) {
   out.push(entry);
 }
 
-console.log(JSON.stringify(out, null, 2));
+console.log(JSON.stringify({ registry_keccak256: keccakStats, libraries: out }, null, 2));

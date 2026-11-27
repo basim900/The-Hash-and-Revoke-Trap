@@ -229,11 +229,13 @@ def main():
 
     ed_tsv = os.path.join(VECTORS_DIR, "ed25519_vectors.tsv")
     ok, out, _ = run_cmd(f'node ed25519_audit.mjs "{ed_tsv}"',
-                          description="Auditing Node.js libraries (jose & jsonwebtoken) on Ed25519 vectors")
+                          description="Auditing Node.js libraries (jose & jsonwebtoken) & Keccak-256 on Ed25519 vectors")
     if ok:
         try:
-            ed_node = json.loads(out[out.find("["):out.rfind("]") + 1])
-            for lib in ed_node:
+            ed_node_obj = json.loads(out[out.find("{"):out.rfind("}") + 1])
+            rk = ed_node_obj["registry_keccak256"]
+            print(f"  - Distinct Keccak-256 / Bypass:  {rk['distinct_keccak256']}/{rk['class_members']} | {rk['naive_bypass_keccak256']} vs {rk['canonical_bypass_keccak256']}")
+            for lib in ed_node_obj["libraries"]:
                 r = lib["results"]["ed25519/trailing_bits"]
                 eq = lib["results"]["ed25519/eq_padding"]
                 cor = lib["results"]["ed25519/corrupted"]
@@ -244,6 +246,37 @@ def main():
             failed_steps.append("Step 8b: Ed25519 Node.js Audit")
     else:
         failed_steps.append("Step 8b: Ed25519 Node.js Audit")
+
+    ed_cross_dir = os.path.join(BASE_DIR, "ed25519_crosslang")
+    if os.path.isdir(ed_cross_dir):
+        if shutil.which("go"):
+            ok, out, err = run_cmd(f'go run . "{ed_tsv}"', cwd=ed_cross_dir,
+                                   description="Auditing Go golang-jwt (default vs WithStrictDecoding) on Ed25519")
+            if ok:
+                try:
+                    for lib in json.loads(out[out.find("["):out.rfind("]") + 1]):
+                        r = lib["results"]["ed25519/trailing_bits"]
+                        eq = lib["results"]["ed25519/eq_padding"]
+                        cor = lib["results"]["ed25519/corrupted"]
+                        print(f"  - {lib['library']} ({lib['version']}): trailing={r['accepted']}/{r['total']}, '='={eq['accepted']}/{eq['total']}, corrupt_rej={cor['total'] - cor['accepted']}/{cor['total']}")
+                except Exception as exc:
+                    print(f"  [!] Failed to parse Go Ed25519 output: {exc}")
+            else:
+                print("  [~] Skipping Go Ed25519 audit (local toolchain blocked or unavailable).")
+        if shutil.which("cargo"):
+            ok, out, err = run_cmd(f'cargo run --quiet -- "{ed_tsv}"', cwd=ed_cross_dir,
+                                   description="Auditing Rust jsonwebtoken 9.3.0 on Ed25519")
+            if ok:
+                try:
+                    for lib in json.loads(out[out.find("["):out.rfind("]") + 1]):
+                        r = lib["results"]["ed25519/trailing_bits"]
+                        eq = lib["results"]["ed25519/eq_padding"]
+                        cor = lib["results"]["ed25519/corrupted"]
+                        print(f"  - {lib['library']} ({lib['version']}): trailing={r['accepted']}/{r['total']}, '='={eq['accepted']}/{eq['total']}, corrupt_rej={cor['total'] - cor['accepted']}/{cor['total']}")
+                except Exception as exc:
+                    print(f"  [!] Failed to parse Rust Ed25519 output: {exc}")
+            else:
+                print("  [~] Skipping Rust Ed25519 audit (local linker unavailable).")
 
     # Step 9: Regenerate Academic Figures
     print_header("Step 9: Academic Figures Generation (300 DPI)")

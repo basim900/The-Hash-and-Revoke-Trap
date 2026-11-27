@@ -23,8 +23,9 @@ artifact/
 ├── audit_node.mjs            # Node.js audit script (jsonwebtoken, jose)
 ├── Audit.java                # Java audit script (jjwt 0.12.5, nimbus-jose-jwt 9.37.3)
 ├── combined_class.py         # Mathematical equivalence class proof (|E| = 32 for ES256)
-├── ed25519_audit.py          # Direct Ed25519 (EdDSA) decoder, registry, and Python audit (1,800 vectors)
+├── ed25519_audit.py          # Direct Ed25519 (EdDSA) decoder, registry, and Python audit (PyJWT, Authlib, joserfc)
 ├── ed25519_audit.mjs         # Node.js Ed25519 (EdDSA) library audit (jose & jsonwebtoken)
+├── ed25519_crosslang/        # Cross-language Ed25519 audits for Go (golang-jwt) & Rust (jsonwebtoken)
 ├── registry_sim.mjs          # On-chain revocation registry simulation (H(T) vs. H(M))
 ├── RevocationRegistry.sol    # Solidity smart contract for token revocation registry (^0.8.20)
 ├── gas.cjs                   # EVM gas benchmark on local Ganache provider

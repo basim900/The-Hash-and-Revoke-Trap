@@ -49,6 +49,12 @@ jobs:
       - name: Run full empirical reproduction pipeline
         run: python reproduce.py
 
+      - name: Run Go & Rust Ed25519 cross-language audits
+        working-directory: ed25519_crosslang
+        run: |
+          go run . ../vectors/ed25519_vectors.tsv
+          cargo run --quiet -- ../vectors/ed25519_vectors.tsv
+
       - name: Run Java JWT audit via Maven
         run: mvn -q compile exec:java -Dexec.args="./vectors"
 

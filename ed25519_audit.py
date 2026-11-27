@@ -26,6 +26,13 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ed25519
 
 try:
+    import joserfc
+    import joserfc.jwt as joserfc_jwt
+    import joserfc.jwk as joserfc_jwk
+except Exception:
+    joserfc = None
+
+try:
     from Crypto.Hash import keccak
     def keccak256(b):
         h = keccak.new(digest_bits=256)
@@ -54,7 +61,7 @@ def main():
         "raw_ed25519_verified": 0,
         "distinct_strings": 0,
         "distinct_sha256": 0,
-        "distinct_keccak256": 0,
+        "distinct_keccak256": 0 if keccak256 else "skipped",
         "canonical_singletons": 0,
         "naive_bypass_sha256": 0,
         "canonical_bypass_sha256": 0,
@@ -144,8 +151,21 @@ def main():
     def v_authlib(tok, tid):
         JsonWebToken(["EdDSA"]).decode(tok, pub_pems[tid]).validate()
 
+    auditors = [
+        ("PyJWT", pyjwt.__version__, v_pyjwt),
+        ("Authlib", authlib.__version__, v_authlib),
+    ]
+    if joserfc is not None:
+        joserfc_keys = {
+            tid: joserfc_jwk.import_key(pem, "OKP")
+            for tid, pem in pub_pems.items()
+        }
+        def v_joserfc(tok, tid):
+            joserfc_jwt.decode(tok, joserfc_keys[tid], algorithms=["EdDSA"])
+        auditors.append(("joserfc", joserfc.__version__, v_joserfc))
+
     lib_results = []
-    for name, ver, fn in (("PyJWT", pyjwt.__version__, v_pyjwt), ("Authlib", authlib.__version__, v_authlib)):
+    for name, ver, fn in auditors:
         res = {}
         for tid, _, _, cat, tok, _ in rows:
             r = res.setdefault(f"ed25519/{cat}", {"accepted": 0, "total": 0})
