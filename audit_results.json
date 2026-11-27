@@ -1,0 +1,506 @@
+[
+ {
+  "language": "Node.js",
+  "runtime": "v24.16.0",
+  "library": "jsonwebtoken",
+  "version": "9.0.2",
+  "results": {
+   "rs2048/original": {
+    "accepted": 100,
+    "total": 100
+   },
+   "rs2048/trailing_bits": {
+    "accepted": 1500,
+    "total": 1500
+   },
+   "rs2048/eq_padding": {
+    "accepted": 0,
+    "total": 100
+   },
+   "rs2048/corrupted": {
+    "accepted": 0,
+    "total": 100
+   },
+   "rs3072/original": {
+    "accepted": 20,
+    "total": 20
+   },
+   "rs3072/corrupted": {
+    "accepted": 0,
+    "total": 20
+   },
+   "rs4096/original": {
+    "accepted": 20,
+    "total": 20
+   },
+   "rs4096/trailing_bits": {
+    "accepted": 60,
+    "total": 60
+   },
+   "rs4096/eq_padding": {
+    "accepted": 0,
+    "total": 20
+   },
+   "rs4096/corrupted": {
+    "accepted": 0,
+    "total": 20
+   },
+   "es256/original": {
+    "accepted": 100,
+    "total": 100
+   },
+   "es256/trailing_bits": {
+    "accepted": 1500,
+    "total": 1500
+   },
+   "es256/eq_padding": {
+    "accepted": 0,
+    "total": 100
+   },
+   "es256/ecdsa_s_flip": {
+    "accepted": 100,
+    "total": 100
+   },
+   "es256/corrupted": {
+    "accepted": 0,
+    "total": 100
+   },
+   "hs256/original": {
+    "accepted": 100,
+    "total": 100
+   },
+   "hs256/trailing_bits": {
+    "accepted": 0,
+    "total": 300
+   },
+   "hs256/eq_padding": {
+    "accepted": 0,
+    "total": 100
+   },
+   "hs256/corrupted": {
+    "accepted": 0,
+    "total": 100
+   }
+  }
+ },
+ {
+  "language": "Node.js",
+  "runtime": "v24.16.0",
+  "library": "jose",
+  "version": "5.2.2",
+  "results": {
+   "rs2048/original": {
+    "accepted": 100,
+    "total": 100
+   },
+   "rs2048/trailing_bits": {
+    "accepted": 1500,
+    "total": 1500
+   },
+   "rs2048/eq_padding": {
+    "accepted": 100,
+    "total": 100
+   },
+   "rs2048/corrupted": {
+    "accepted": 0,
+    "total": 100
+   },
+   "rs3072/original": {
+    "accepted": 20,
+    "total": 20
+   },
+   "rs3072/corrupted": {
+    "accepted": 0,
+    "total": 20
+   },
+   "rs4096/original": {
+    "accepted": 20,
+    "total": 20
+   },
+   "rs4096/trailing_bits": {
+    "accepted": 60,
+    "total": 60
+   },
+   "rs4096/eq_padding": {
+    "accepted": 20,
+    "total": 20
+   },
+   "rs4096/corrupted": {
+    "accepted": 0,
+    "total": 20
+   },
+   "es256/original": {
+    "accepted": 100,
+    "total": 100
+   },
+   "es256/trailing_bits": {
+    "accepted": 1500,
+    "total": 1500
+   },
+   "es256/eq_padding": {
+    "accepted": 100,
+    "total": 100
+   },
+   "es256/ecdsa_s_flip": {
+    "accepted": 100,
+    "total": 100
+   },
+   "es256/corrupted": {
+    "accepted": 0,
+    "total": 100
+   },
+   "hs256/original": {
+    "accepted": 100,
+    "total": 100
+   },
+   "hs256/trailing_bits": {
+    "accepted": 300,
+    "total": 300
+   },
+   "hs256/eq_padding": {
+    "accepted": 100,
+    "total": 100
+   },
+   "hs256/corrupted": {
+    "accepted": 0,
+    "total": 100
+   }
+  }
+ },
+ {
+  "language": "Python",
+  "runtime": "3.14.6",
+  "library": "PyJWT",
+  "version": "2.8.0",
+  "results": {
+   "rs2048/original": {
+    "accepted": 100,
+    "total": 100
+   },
+   "rs2048/trailing_bits": {
+    "accepted": 1500,
+    "total": 1500
+   },
+   "rs2048/eq_padding": {
+    "accepted": 100,
+    "total": 100
+   },
+   "rs2048/corrupted": {
+    "accepted": 0,
+    "total": 100
+   },
+   "rs3072/original": {
+    "accepted": 20,
+    "total": 20
+   },
+   "rs3072/corrupted": {
+    "accepted": 0,
+    "total": 20
+   },
+   "rs4096/original": {
+    "accepted": 20,
+    "total": 20
+   },
+   "rs4096/trailing_bits": {
+    "accepted": 60,
+    "total": 60
+   },
+   "rs4096/eq_padding": {
+    "accepted": 20,
+    "total": 20
+   },
+   "rs4096/corrupted": {
+    "accepted": 0,
+    "total": 20
+   },
+   "es256/original": {
+    "accepted": 100,
+    "total": 100
+   },
+   "es256/trailing_bits": {
+    "accepted": 1500,
+    "total": 1500
+   },
+   "es256/eq_padding": {
+    "accepted": 100,
+    "total": 100
+   },
+   "es256/ecdsa_s_flip": {
+    "accepted": 100,
+    "total": 100
+   },
+   "es256/corrupted": {
+    "accepted": 0,
+    "total": 100
+   },
+   "hs256/original": {
+    "accepted": 100,
+    "total": 100
+   },
+   "hs256/trailing_bits": {
+    "accepted": 300,
+    "total": 300
+   },
+   "hs256/eq_padding": {
+    "accepted": 100,
+    "total": 100
+   },
+   "hs256/corrupted": {
+    "accepted": 0,
+    "total": 100
+   }
+  }
+ },
+ {
+  "language": "Python",
+  "runtime": "3.14.6",
+  "library": "Authlib",
+  "version": "1.3.0",
+  "results": {
+   "rs2048/original": {
+    "accepted": 100,
+    "total": 100
+   },
+   "rs2048/trailing_bits": {
+    "accepted": 1500,
+    "total": 1500
+   },
+   "rs2048/eq_padding": {
+    "accepted": 100,
+    "total": 100
+   },
+   "rs2048/corrupted": {
+    "accepted": 0,
+    "total": 100
+   },
+   "rs3072/original": {
+    "accepted": 20,
+    "total": 20
+   },
+   "rs3072/corrupted": {
+    "accepted": 0,
+    "total": 20
+   },
+   "rs4096/original": {
+    "accepted": 20,
+    "total": 20
+   },
+   "rs4096/trailing_bits": {
+    "accepted": 60,
+    "total": 60
+   },
+   "rs4096/eq_padding": {
+    "accepted": 20,
+    "total": 20
+   },
+   "rs4096/corrupted": {
+    "accepted": 0,
+    "total": 20
+   },
+   "es256/original": {
+    "accepted": 100,
+    "total": 100
+   },
+   "es256/trailing_bits": {
+    "accepted": 1500,
+    "total": 1500
+   },
+   "es256/eq_padding": {
+    "accepted": 100,
+    "total": 100
+   },
+   "es256/ecdsa_s_flip": {
+    "accepted": 100,
+    "total": 100
+   },
+   "es256/corrupted": {
+    "accepted": 0,
+    "total": 100
+   },
+   "hs256/original": {
+    "accepted": 100,
+    "total": 100
+   },
+   "hs256/trailing_bits": {
+    "accepted": 300,
+    "total": 300
+   },
+   "hs256/eq_padding": {
+    "accepted": 100,
+    "total": 100
+   },
+   "hs256/corrupted": {
+    "accepted": 0,
+    "total": 100
+   }
+  }
+ },
+ {
+  "language": "Java",
+  "runtime": "17.0.19",
+  "library": "jjwt (io.jsonwebtoken)",
+  "version": "0.12.5",
+  "results": {
+   "rs2048/original": {
+    "accepted": 100,
+    "total": 100
+   },
+   "rs2048/trailing_bits": {
+    "accepted": 1500,
+    "total": 1500
+   },
+   "rs2048/eq_padding": {
+    "accepted": 100,
+    "total": 100
+   },
+   "rs2048/corrupted": {
+    "accepted": 0,
+    "total": 100
+   },
+   "rs3072/original": {
+    "accepted": 20,
+    "total": 20
+   },
+   "rs3072/corrupted": {
+    "accepted": 0,
+    "total": 20
+   },
+   "rs4096/original": {
+    "accepted": 20,
+    "total": 20
+   },
+   "rs4096/trailing_bits": {
+    "accepted": 60,
+    "total": 60
+   },
+   "rs4096/eq_padding": {
+    "accepted": 20,
+    "total": 20
+   },
+   "rs4096/corrupted": {
+    "accepted": 0,
+    "total": 20
+   },
+   "es256/original": {
+    "accepted": 100,
+    "total": 100
+   },
+   "es256/trailing_bits": {
+    "accepted": 1500,
+    "total": 1500
+   },
+   "es256/eq_padding": {
+    "accepted": 100,
+    "total": 100
+   },
+   "es256/ecdsa_s_flip": {
+    "accepted": 100,
+    "total": 100
+   },
+   "es256/corrupted": {
+    "accepted": 0,
+    "total": 100
+   },
+   "hs256/original": {
+    "accepted": 100,
+    "total": 100
+   },
+   "hs256/trailing_bits": {
+    "accepted": 300,
+    "total": 300
+   },
+   "hs256/eq_padding": {
+    "accepted": 100,
+    "total": 100
+   },
+   "hs256/corrupted": {
+    "accepted": 0,
+    "total": 100
+   }
+  }
+ },
+ {
+  "language": "Java",
+  "runtime": "17.0.19",
+  "library": "nimbus-jose-jwt",
+  "version": "9.37.3",
+  "results": {
+   "rs2048/original": {
+    "accepted": 100,
+    "total": 100
+   },
+   "rs2048/trailing_bits": {
+    "accepted": 1500,
+    "total": 1500
+   },
+   "rs2048/eq_padding": {
+    "accepted": 100,
+    "total": 100
+   },
+   "rs2048/corrupted": {
+    "accepted": 0,
+    "total": 100
+   },
+   "rs3072/original": {
+    "accepted": 20,
+    "total": 20
+   },
+   "rs3072/corrupted": {
+    "accepted": 0,
+    "total": 20
+   },
+   "rs4096/original": {
+    "accepted": 20,
+    "total": 20
+   },
+   "rs4096/trailing_bits": {
+    "accepted": 60,
+    "total": 60
+   },
+   "rs4096/eq_padding": {
+    "accepted": 20,
+    "total": 20
+   },
+   "rs4096/corrupted": {
+    "accepted": 0,
+    "total": 20
+   },
+   "es256/original": {
+    "accepted": 100,
+    "total": 100
+   },
+   "es256/trailing_bits": {
+    "accepted": 1500,
+    "total": 1500
+   },
+   "es256/eq_padding": {
+    "accepted": 100,
+    "total": 100
+   },
+   "es256/ecdsa_s_flip": {
+    "accepted": 100,
+    "total": 100
+   },
+   "es256/corrupted": {
+    "accepted": 0,
+    "total": 100
+   },
+   "hs256/original": {
+    "accepted": 100,
+    "total": 100
+   },
+   "hs256/trailing_bits": {
+    "accepted": 300,
+    "total": 300
+   },
+   "hs256/eq_padding": {
+    "accepted": 100,
+    "total": 100
+   },
+   "hs256/corrupted": {
+    "accepted": 0,
+    "total": 100
+   }
+  }
+ }
+]

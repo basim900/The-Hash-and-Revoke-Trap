@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Rust / Cargo / Maven
+target/
+**/*.rs.bk
+Cargo.lock
+
+# Generated test vectors at root (reproduced via reproduce.py)
+/vectors/
+
+# Local paper PDF (do not push)
+*.pdf
+
+# Environment & OS
+.env
+.DS_Store
+Thumbs.db
+*.bak
+*.swp
+*.log

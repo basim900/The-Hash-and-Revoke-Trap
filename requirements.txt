@@ -1,0 +1,7 @@
+# Python Dependencies for Empirical Reproduction Suite
+cryptography>=42.0.0
+pyjwt>=2.8.0
+authlib>=1.3.0
+pycryptodome>=3.20.0
+matplotlib>=3.8.0
+pillow>=10.0.0

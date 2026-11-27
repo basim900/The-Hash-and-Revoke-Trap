@@ -1,0 +1,214 @@
+{
+ "registry": [
+  {
+   "hash": "SHA-256",
+   "key": "rs2048",
+   "category": "trailing_bits",
+   "revoked_tokens": 100,
+   "mutants": 1500,
+   "naive_bypass": 1500,
+   "canonical_bypass": 0,
+   "distinct_naive_digests_of_mutants": 1500
+  },
+  {
+   "hash": "SHA-256",
+   "key": "rs2048",
+   "category": "eq_padding",
+   "revoked_tokens": 100,
+   "mutants": 100,
+   "naive_bypass": 100,
+   "canonical_bypass": 0,
+   "distinct_naive_digests_of_mutants": 100
+  },
+  {
+   "hash": "SHA-256",
+   "key": "rs4096",
+   "category": "trailing_bits",
+   "revoked_tokens": 20,
+   "mutants": 60,
+   "naive_bypass": 60,
+   "canonical_bypass": 0,
+   "distinct_naive_digests_of_mutants": 60
+  },
+  {
+   "hash": "SHA-256",
+   "key": "rs4096",
+   "category": "eq_padding",
+   "revoked_tokens": 20,
+   "mutants": 20,
+   "naive_bypass": 20,
+   "canonical_bypass": 0,
+   "distinct_naive_digests_of_mutants": 20
+  },
+  {
+   "hash": "SHA-256",
+   "key": "es256",
+   "category": "trailing_bits",
+   "revoked_tokens": 100,
+   "mutants": 1500,
+   "naive_bypass": 1500,
+   "canonical_bypass": 0,
+   "distinct_naive_digests_of_mutants": 1500
+  },
+  {
+   "hash": "SHA-256",
+   "key": "es256",
+   "category": "eq_padding",
+   "revoked_tokens": 100,
+   "mutants": 100,
+   "naive_bypass": 100,
+   "canonical_bypass": 0,
+   "distinct_naive_digests_of_mutants": 100
+  },
+  {
+   "hash": "SHA-256",
+   "key": "es256",
+   "category": "ecdsa_s_flip",
+   "revoked_tokens": 100,
+   "mutants": 100,
+   "naive_bypass": 100,
+   "canonical_bypass": 0,
+   "distinct_naive_digests_of_mutants": 100
+  },
+  {
+   "hash": "SHA-256",
+   "key": "hs256",
+   "category": "trailing_bits",
+   "revoked_tokens": 100,
+   "mutants": 300,
+   "naive_bypass": 300,
+   "canonical_bypass": 0,
+   "distinct_naive_digests_of_mutants": 300
+  },
+  {
+   "hash": "SHA-256",
+   "key": "hs256",
+   "category": "eq_padding",
+   "revoked_tokens": 100,
+   "mutants": 100,
+   "naive_bypass": 100,
+   "canonical_bypass": 0,
+   "distinct_naive_digests_of_mutants": 100
+  },
+  {
+   "hash": "Keccak-256",
+   "key": "rs2048",
+   "category": "trailing_bits",
+   "revoked_tokens": 100,
+   "mutants": 1500,
+   "naive_bypass": 1500,
+   "canonical_bypass": 0,
+   "distinct_naive_digests_of_mutants": 1500
+  },
+  {
+   "hash": "Keccak-256",
+   "key": "rs2048",
+   "category": "eq_padding",
+   "revoked_tokens": 100,
+   "mutants": 100,
+   "naive_bypass": 100,
+   "canonical_bypass": 0,
+   "distinct_naive_digests_of_mutants": 100
+  },
+  {
+   "hash": "Keccak-256",
+   "key": "rs4096",
+   "category": "trailing_bits",
+   "revoked_tokens": 20,
+   "mutants": 60,
+   "naive_bypass": 60,
+   "canonical_bypass": 0,
+   "distinct_naive_digests_of_mutants": 60
+  },
+  {
+   "hash": "Keccak-256",
+   "key": "rs4096",
+   "category": "eq_padding",
+   "revoked_tokens": 20,
+   "mutants": 20,
+   "naive_bypass": 20,
+   "canonical_bypass": 0,
+   "distinct_naive_digests_of_mutants": 20
+  },
+  {
+   "hash": "Keccak-256",
+   "key": "es256",
+   "category": "trailing_bits",
+   "revoked_tokens": 100,
+   "mutants": 1500,
+   "naive_bypass": 1500,
+   "canonical_bypass": 0,
+   "distinct_naive_digests_of_mutants": 1500
+  },
+  {
+   "hash": "Keccak-256",
+   "key": "es256",
+   "category": "eq_padding",
+   "revoked_tokens": 100,
+   "mutants": 100,
+   "naive_bypass": 100,
+   "canonical_bypass": 0,
+   "distinct_naive_digests_of_mutants": 100
+  },
+  {
+   "hash": "Keccak-256",
+   "key": "es256",
+   "category": "ecdsa_s_flip",
+   "revoked_tokens": 100,
+   "mutants": 100,
+   "naive_bypass": 100,
+   "canonical_bypass": 0,
+   "distinct_naive_digests_of_mutants": 100
+  },
+  {
+   "hash": "Keccak-256",
+   "key": "hs256",
+   "category": "trailing_bits",
+   "revoked_tokens": 100,
+   "mutants": 300,
+   "naive_bypass": 300,
+   "canonical_bypass": 0,
+   "distinct_naive_digests_of_mutants": 300
+  },
+  {
+   "hash": "Keccak-256",
+   "key": "hs256",
+   "category": "eq_padding",
+   "revoked_tokens": 100,
+   "mutants": 100,
+   "naive_bypass": 100,
+   "canonical_bypass": 0,
+   "distinct_naive_digests_of_mutants": 100
+  }
+ ],
+ "benchmark": {
+  "SHA-256": {
+   "iterations": 100000,
+   "repetitions": 15,
+   "token_bytes": 527,
+   "signing_input_bytes": 184,
+   "naive": {
+    "mean_ns": 1629.2,
+    "sd_ns": 1220.5
+   },
+   "canonical": {
+    "mean_ns": 1295.9,
+    "sd_ns": 466.4
+   }
+  },
+  "Keccak-256": {
+   "iterations": 100000,
+   "repetitions": 15,
+   "token_bytes": 527,
+   "signing_input_bytes": 184,
+   "naive": {
+    "mean_ns": 12292.4,
+    "sd_ns": 1381.8
+   },
+   "canonical": {
+    "mean_ns": 6545.2,
+    "sd_ns": 1247.7
+   }
+  }
+ }
+}

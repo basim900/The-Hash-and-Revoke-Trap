@@ -1,0 +1,28 @@
+{
+  "name": "jwt-revocation-malleability-artifact",
+  "version": "1.0.0",
+  "description": "Empirical reproduction suite for JWT malleability in blockchain-anchored revocation registries",
+  "type": "module",
+  "scripts": {
+    "reproduce": "python reproduce.py",
+    "test:vectors": "python gen_vectors.py ./vectors 100",
+    "test:python": "python audit_python.py ./vectors",
+    "test:node": "node audit_node.mjs ./vectors",
+    "test:sim": "node registry_sim.mjs ./vectors",
+    "test:gas": "node gas.cjs ./vectors",
+    "test:combined": "python combined_class.py 50",
+    "test:figures": "python figures/figs.py ./figures",
+    "test:all": "npm run test:vectors && npm run test:node && npm run test:sim && npm run test:gas && npm run test:combined && npm run test:figures"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0",
+    "ganache": "^7.9.2",
+    "jose": "^5.2.3",
+    "js-sha3": "^0.9.3",
+    "jsonwebtoken": "^9.0.2",
+    "solc": "^0.8.20"
+  },
+  "devDependencies": {},
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,120 @@
+# Empirical Reproduction Artifact: Signature Malleability in Blockchain-Anchored JWT Revocation Ledgers
+
+[![Empirical Reproduction CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+This artifact contains the complete empirical reproduction suite for **"The Hash-and-Revoke Trap: Exploiting Signature Malleability in Blockchain-Anchored JWT Revocation Registries"**, including automated test vector generation across multiple signature algorithms, cross-language verification audits (Python, Node.js, Java, Go, Rust), on-chain revocation ledger bypass simulations, EVM gas benchmarks, and 300 DPI academic figure generators.
+
+---
+
+## 1. Directory Structure
+
+```text
+artifact/
+├── .github/workflows/ci.yml  # GitHub Actions CI running the full reproduction suite
+├── LICENSE                   # MIT License
+├── README.md                 # Documentation & reproduction guide
+├── reproduce.py              # One-command master reproduction pipeline
+├── requirements.txt          # Python dependencies
+├── package.json              # Node.js dependencies and npm scripts
+├── pom.xml                   # Maven configuration for Java audit (jjwt & nimbus-jose-jwt)
+├── gen_vectors.py            # Generates 4,460 language-neutral test vectors (RS256, ES256, HS256)
+├── audit_python.py           # Python audit script (PyJWT, Authlib)
+├── audit_node.mjs            # Node.js audit script (jsonwebtoken, jose)
+├── Audit.java                # Java audit script (jjwt 0.12.5, nimbus-jose-jwt 9.37.3)
+├── combined_class.py         # Mathematical equivalence class proof (|E| = 32 for ES256)
+├── registry_sim.mjs          # On-chain revocation registry simulation (H(T) vs. H(M))
+├── RevocationRegistry.sol    # Solidity smart contract for token revocation registry (^0.8.20)
+├── gas.cjs                   # EVM gas benchmark on local Ganache provider
+├── audit_results.json        # Reference audit results across tested production libraries
+├── result_registry.json      # Reference bypass evaluation and microbenchmark timing data
+└── figures/
+    ├── figs.py               # Generates 300 DPI fig1.png, fig2.png, fig3.png
+    ├── fig1.png              # Figure 1: Base64Url padding quantization and bit layout
+    ├── fig2.png              # Figure 2: The Hash-and-Revoke Trap attack lifecycle
+    └── fig3.png              # Figure 3: Naive H(T) vs. canonical H(M) fingerprinting
+```
+
+---
+
+## 2. Prerequisites & Environment Setup
+
+### System Requirements
+* **Python**: 3.10+
+* **Node.js**: v18+ or v20+ (ES Module support)
+* **Optional (for full cross-language coverage)**:
+  * **Java / JDK 17+ & Maven** (for `Audit.java`)
+  * **Go 1.21+** (for `go_rust/main.go`)
+  * **Rust / Cargo** (for `go_rust/main.rs`)
+
+### Install Dependencies
+```bash
+pip install -r requirements.txt
+npm install
+```
+
+---
+
+## 3. Quick Start (One-Command Reproduction)
+
+Run the entire empirical pipeline (vector generation, Python/Node.js/Go/Rust audits, registry simulation, EVM gas benchmark, equivalence class proof, and 300 DPI figures):
+
+```bash
+python reproduce.py
+```
+
+---
+
+## 4. Step-by-Step Manual Reproduction
+
+### Step 1: Generate Test Vectors
+Generates 4,460 test vectors spanning RS256 (2048, 3072, 4096-bit), ES256 (P-256 with trailing bits and $s$-flipping), and HS256:
+```bash
+python gen_vectors.py ./vectors 100
+```
+
+### Step 2: Run Multi-Language Library Audits
+* **Python (`PyJWT` & `Authlib`):**
+  ```bash
+  python audit_python.py ./vectors
+  ```
+* **Node.js (`jsonwebtoken` & `jose`):**
+  ```bash
+  node audit_node.mjs ./vectors
+  ```
+* **Java (`jjwt` & `nimbus-jose-jwt` via Maven):**
+  ```bash
+  mvn -q compile exec:java -Dexec.args="./vectors"
+  ```
+
+### Step 3: Run Blockchain Revocation Registry Simulation
+Simulates naive full-token hashing $H(T)$ versus canonical signing-input fingerprinting $h_{\text{canonical}} = \text{hash}(\text{header} \mathbin{\Vert} \text{payload})$:
+```bash
+node registry_sim.mjs ./vectors
+```
+
+### Step 4: Measure Smart Contract Gas Costs
+Compiles and deploys `RevocationRegistry.sol` to an in-process Ganache EVM instance (`merge` hardfork) and measures exact gas consumption:
+```bash
+node gas.cjs ./vectors
+```
+*Measured Findings (`solc 0.8.39`, optimizer 200 runs):*
+* `RevocationRegistry` deployment gas: **169,982 gas**
+* `revokeToken(bytes32 fingerprint)`: **45,336 – 45,348 gas**
+* `isRevoked(bytes32)` lookup: **0 gas** off-chain (`eth_call`; execution estimate: **23,634 gas**)
+* Canonical fingerprinting overhead: **0 additional on-chain storage/logic overhead** ($H(M)$ is computed off-chain).
+
+### Step 5: Verify Theoretical Equivalence Class & Regenerate Figures
+```bash
+python combined_class.py 50
+python figures/figs.py ./figures
+```
+Outputs `figures/fig1.png`, `figures/fig2.png`, and `figures/fig3.png` at 300 DPI.
+
+---
+
+## 5. Key Empirical Findings Summary
+
+1. **Lenient Base64Url Decoders**: 6/6 active production libraries in Python, Node.js, and Java accept mutated trailing padding bits in RS256 and ES256 without error (1,500/1,500 valid mutants accepted) as well as ECDSA $(r, -s \pmod n)$ malleable representations (100/100 accepted), while rejecting 100% of genuinely corrupted signatures.
+2. **Decoder Divergence**: Rust's `jsonwebtoken` (v9.3.0) strictly rejects non-zero Base64Url padding bits by default; Go's `golang-jwt` (v5.2.1) is lenient by default but provides `WithStrictDecoding()`.
+3. **Revocation Registry Invariance**: Storing $H(T)$ yields a **100% bypass rate** across non-canonical mutants, whereas storing $h_{\text{canonical}} = H(M)$ achieves **0% bypass rate** with identical `bytes32` on-chain storage.
