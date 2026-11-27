@@ -3,7 +3,7 @@
 [![Empirical Reproduction CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-This artifact contains the complete empirical reproduction suite for **"The Hash-and-Revoke Trap: Exploiting Signature Malleability in Blockchain-Anchored JWT Revocation Registries"**, including automated test vector generation across multiple signature algorithms, cross-language verification audits (Python, Node.js, Java, Go, Rust), on-chain revocation ledger bypass simulations, EVM gas benchmarks, and 300 DPI academic figure generators.
+This artifact contains the complete empirical reproduction suite for **"The Hash-and-Revoke Trap: Signature Malleability in Hash-Keyed Blockchain Revocation Registries for JSON Web Tokens, and a Canonical Signing-Input Fingerprint"**, including automated test vector generation across multiple signature algorithms, cross-language verification audits (Python, Node.js, Java), on-chain revocation ledger bypass simulations, EVM gas benchmarks, and 300 DPI academic figure generators.
 
 ---
 

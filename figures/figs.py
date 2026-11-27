@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate 300 DPI publication-grade figures for:
-"The Hash-and-Revoke Trap: Exploiting Signature Malleability in Blockchain-Anchored JWT Revocation Registries"
+"The Hash-and-Revoke Trap: Signature Malleability in Hash-Keyed Blockchain Revocation Registries for JSON Web Tokens, and a Canonical Signing-Input Fingerprint"
 
 Generates:
   - fig1.png: Base64Url padding quantization and unused trailing bit layout

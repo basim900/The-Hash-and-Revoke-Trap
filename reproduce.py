@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Master Reproduction Script for:
-"The Hash-and-Revoke Trap: Exploiting Signature Malleability in Blockchain-Anchored JWT Revocation Registries"
+"The Hash-and-Revoke Trap: Signature Malleability in Hash-Keyed Blockchain Revocation Registries for JSON Web Tokens, and a Canonical Signing-Input Fingerprint"
 
 This script executes the entire empirical experimental pipeline:
 1. Generates 4,460 test vectors across RS256, ES256, and HS256.
@@ -187,8 +187,8 @@ def main():
 
     # Step 7: Theoretical Equivalence Class Verification
     print_header("Step 7: Mathematical Equivalence Class Proof (Lemma 1)")
-    ok, out, _ = run_cmd(f'"{sys.executable}" combined_class.py 20',
-                          description="Verifying ES256 |E| = 32 equivalence class size")
+    ok, out, _ = run_cmd(f'"{sys.executable}" combined_class.py 50',
+                          description="Verifying ES256 |E| = 32 equivalence class size (50 tokens, 1,600 members)")
     if ok:
         try:
             proof = json.loads(out.strip())
