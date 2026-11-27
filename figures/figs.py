@@ -4,9 +4,9 @@ Generate 300 DPI publication-grade figures for:
 "The Hash-and-Revoke Trap: Signature Malleability in Hash-Keyed Blockchain Revocation Registries for JSON Web Tokens, and a Canonical Signing-Input Fingerprint"
 
 Generates:
-  - fig1.png: Base64Url padding quantization and unused trailing bit layout
+  - fig1.png: Base64Url padding quantization (ES256 bit layout) & |E| across all 6 algorithms
   - fig2.png: The Hash-and-Revoke Trap attack lifecycle
-  - fig3.png: Naive full-token hashing H(T) vs. canonical pre-image fingerprinting H(M)
+  - fig3.png: Naive full-token hashing H(T) vs. canonical fingerprinting H(M) & EVM gas parity
 
 Usage: python figures/figs.py [output_dir]
 """
@@ -16,7 +16,6 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import matplotlib.patches as patches
 from matplotlib.patches import FancyBboxPatch
 
 plt.rcParams.update({
@@ -53,27 +52,25 @@ def _arrow(ax, x1, y1, x2, y2, label="", color="#334155", lx_off=0, ly_off=0.02,
 
 
 def make_fig1(out_dir):
-    """Figure 1: Base64Url Padding Quantization and Bit Layout across JWT Algorithms."""
+    """Base64Url Padding Quantization and Equivalence Class Cardinality |E| across all 6 tested formats."""
     fig, (ax1, ax2) = plt.subplots(
-        2, 1, figsize=(10, 6.2), gridspec_kw={"height_ratios": [1.15, 1]}
+        2, 1, figsize=(10.2, 6.3), gridspec_kw={"height_ratios": [1.12, 1.05]}
     )
     fig.patch.set_facecolor("white")
 
-    # Top panel: Bit-level layout of final Base64Url character for ES256 (64 bytes = 512 bits)
+    # Top panel: Bit-level layout of final Base64Url character for 64-byte (512-bit) signatures
     ax1.set_xlim(0, 10)
-    ax1.set_ylim(0, 3.2)
+    ax1.set_ylim(0, 3.25)
     ax1.axis("off")
     ax1.set_title(
-        "Figure 1: Base64Url Padding Quantization & Unused Trailing Bits (ES256 / 512-bit Signature)",
+        "Base64Url Padding Quantization & Malleable Equivalence Class Size |E|",
         fontsize=11.5, fontweight="bold", color="#0F172A", pad=10
     )
 
-    # 85 * 6 = 510 bits -> 2 bits carry into 86th Base64url char (6 bits total: 2 data + 4 unused pad bits)
-    _box(ax1, 0.3, 1.7, 5.2, 0.85,
-         "First 85 Base64Url Chars\n85 x 6 = 510 signature bits",
+    _box(ax1, 0.3, 1.72, 5.2, 0.85,
+         "First 85 Base64Url Characters\n85 x 6 = 510 signature bits",
          fc="#E0F2FE", ec="#0284C7", fw="bold", fs=9.5)
 
-    # 86th character breakdown into 6 bit cells
     bit_w = 0.58
     start_x = 5.85
     for i in range(6):
@@ -82,23 +79,23 @@ def make_fig1(out_dir):
         ec = "#16A34A" if is_data else "#DC2626"
         lbl = f"b{510+i}" if is_data else f"p{i-2}"
         sub = "data" if is_data else "pad"
-        _box(ax1, start_x + i * (bit_w + 0.05), 1.7, bit_w, 0.85,
+        _box(ax1, start_x + i * (bit_w + 0.05), 1.72, bit_w, 0.85,
              f"{lbl}\n({sub})", fc=fc, ec=ec, fs=8.5, fw="bold")
 
-    ax1.text(start_x + 3 * bit_w, 2.82,
+    ax1.text(start_x + 3 * bit_w, 2.84,
              "86th Base64Url Character (6 bits = 2 data + P=4 unused padding bits)",
              ha="center", va="center", fontsize=9.5, fontweight="bold", color="#1E293B")
-    ax1.text(start_x + 4 * (bit_w + 0.05), 1.25,
-             "2^4 = 16 distinct encodings decode to the EXACT SAME 64-byte signature!\n"
-             "Combined with ECDSA (r, n - s) malleability: |E| = 2 x 16 = 32 valid tokens.",
-             ha="center", va="center", fontsize=9, color="#991B1B",
+    ax1.text(start_x + 3.05 * (bit_w + 0.05), 1.18,
+             "2^4 = 16 distinct encodings decode to the same 64-byte signature (Ed25519 & ES256).\n"
+             "Including ECDSA (r, n - s) algebraic malleability yields |E| = 2 x 16 = 32 valid ES256 tokens.",
+             ha="center", va="center", fontsize=8.8, color="#991B1B",
              bbox=dict(boxstyle="round,pad=0.35", fc="#FEF2F2", ec="#FCA5A5"))
 
-    # Bottom panel: Padding bits P and equivalence class size across algorithms
-    algs = ["RS256\n(256B)", "RS3072\n(384B)", "RS4096\n(512B)", "ES256\n(64B)", "HS256\n(32B)"]
-    pad_bits = [4, 0, 2, 4, 2]
+    # Bottom panel: Padding bits P and equivalence class size across all 6 algorithms (Table II)
+    algs = ["RS256\n(256 B)", "RS3072\n(384 B)", "RS4096\n(512 B)", "ES256\n(64 B)", "Ed25519\n(64 B)", "HS256\n(32 B)"]
+    pad_bits = [4, 0, 2, 4, 4, 2]
     b64_variants = [2 ** p for p in pad_bits]
-    total_classes = [16, 1, 4, 32, 4]  # ES256 doubles due to (r, n-s)
+    total_classes = [16, 1, 4, 32, 16, 4]
 
     x = range(len(algs))
     bars1 = ax2.bar([i - 0.18 for i in x], b64_variants, width=0.34,
@@ -128,39 +125,34 @@ def make_fig1(out_dir):
 
 
 def make_fig2(out_dir):
-    """Figure 2: The Hash-and-Revoke Trap Attack Lifecycle."""
+    """The Hash-and-Revoke Trap Attack Lifecycle."""
     fig, ax = plt.subplots(figsize=(10.5, 5.2))
     fig.patch.set_facecolor("white")
     ax.set_xlim(0, 10.5)
     ax.set_ylim(0, 5.4)
     ax.axis("off")
 
-    ax.text(5.25, 5.05, "Figure 2: The Hash-and-Revoke Trap Attack Lifecycle",
+    ax.text(5.25, 5.05, "The Hash-and-Revoke Trap Attack Lifecycle",
             ha="center", va="center", fontsize=12, fontweight="bold", color="#0F172A")
 
-    # Step 1: Issuer issues token T
     _box(ax, 0.4, 3.3, 2.2, 1.1,
          "1. Token Issued\nT = M . sig\n(Valid JWT)",
          fc="#EFF6FF", ec="#2563EB", fw="bold")
 
-    # Step 2: Naive on-chain revocation
     _box(ax, 3.8, 3.3, 2.8, 1.1,
          "2. On-Chain Revocation\nRegistry stores H(T)\n(Naive Full-Token Hash)",
          fc="#FEF3C7", ec="#D97706", fw="bold")
 
-    # Step 3: Attacker mutates signature encoding / s-flip
     _box(ax, 0.4, 0.8, 2.7, 1.25,
-         "3. Attacker Mutates T -> T'\nFlip trailing pad bits or (r, n-s)\nNO private key needed!",
+         "3. Attacker Mutates T -> T'\nFlip trailing pad bits or (r, n-s)\nNo private key required",
          fc="#FEE2E2", ec="#DC2626", fw="bold")
 
-    # Step 4: Registry lookup miss
     _box(ax, 4.0, 0.8, 2.6, 1.25,
          "4. Registry Check\nH(T') != H(T)\nReturns: NOT REVOKED",
          fc="#FEE2E2", ec="#DC2626", fw="bold")
 
-    # Step 5: Lenient JWT library accepts T'
     _box(ax, 7.5, 0.8, 2.6, 1.25,
-         "5. Verifier Accepts T'\n6/6 tested libs decode T'\n100% Revocation Bypass!",
+         "5. Verifier Accepts T'\nLenient decoders accept T'\n100% Revocation Bypass",
          fc="#7F1D1D", ec="#450A0A", tc="white", fw="bold")
 
     _arrow(ax, 2.65, 3.85, 3.75, 3.85, "Revoke")
@@ -175,48 +167,55 @@ def make_fig2(out_dir):
 
 
 def make_fig3(out_dir):
-    """Figure 3: Naive Full-Token Hashing H(T) vs. Canonical Pre-Image Fingerprinting H(M)."""
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.6))
+    """Naive Full-Token Hashing H(T) vs. Canonical Fingerprinting H(M) & EVM Gas Parity (Table V)."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.8, 4.7))
     fig.patch.set_facecolor("white")
     fig.suptitle(
-        "Figure 3: Naive Full-Token Hashing H(T) vs. Canonical Fingerprinting H(M)",
-        fontsize=12, fontweight="bold", color="#0F172A", y=0.98
+        "Empirical Registry Bypass Rate & On-Chain EVM Gas Cost: Naive H(T) vs. Canonical H(M)",
+        fontsize=11.5, fontweight="bold", color="#0F172A", y=0.98
     )
 
-    # Panel A: Bypass rate comparison
-    categories = ["RS2048\n(trailing_bits)", "RS4096\n(trailing_bits)", "ES256\n(trailing_bits)", "ES256\n(ecdsa_s_flip)", "HS256\n(trailing_bits)"]
-    naive_bypass = [100.0, 100.0, 100.0, 100.0, 100.0]
-    canon_bypass = [0.0, 0.0, 0.0, 0.0, 0.0]
+    # Panel A: Bypass rate comparison across all evaluated malleable classes including Ed25519
+    categories = [
+        "RS2048\n(pad bits)",
+        "RS4096\n(pad bits)",
+        "ES256\n(pad bits)",
+        "ES256\n(s-flip)",
+        "Ed25519\n(pad bits)",
+        "HS256\n(pad bits)"
+    ]
+    naive_bypass = [100.0] * len(categories)
+    canon_bypass = [0.0] * len(categories)
 
     x = range(len(categories))
     ax1.bar([i - 0.18 for i in x], naive_bypass, width=0.35, color="#EF4444", edgecolor="#991B1B", label="Naive H(T)")
     ax1.bar([i + 0.18 for i in x], canon_bypass, width=0.35, color="#10B981", edgecolor="#047857", label="Canonical H(M)")
     for i in x:
-        ax1.text(i - 0.18, 102, "100%", ha="center", va="bottom", fontsize=8, fontweight="bold", color="#991B1B")
-        ax1.text(i + 0.18, 2, "0%", ha="center", va="bottom", fontsize=8, fontweight="bold", color="#047857")
+        ax1.text(i - 0.18, 102, "100%", ha="center", va="bottom", fontsize=7.8, fontweight="bold", color="#991B1B")
+        ax1.text(i + 0.18, 2, "0%", ha="center", va="bottom", fontsize=7.8, fontweight="bold", color="#047857")
 
-    ax1.set_title("Revocation Bypass Rate (%)", fontsize=10.5, fontweight="bold", pad=8)
+    ax1.set_title("Registry-Level Bypass Rate (%)", fontsize=10.3, fontweight="bold", pad=8)
     ax1.set_xticks(list(x))
-    ax1.set_xticklabels(categories, fontsize=8)
+    ax1.set_xticklabels(categories, fontsize=7.8)
     ax1.set_ylim(0, 118)
     ax1.grid(axis="y", linestyle="--", alpha=0.4)
     ax1.legend(loc="center right", fontsize=8.5)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
 
-    # Panel B: On-chain gas comparison (from gas.cjs empirical runs)
+    # Panel B: On-chain gas comparison matching Table V exactly (mean 45,347.4 gas; diff = 0)
     ops = ["revokeToken()\nNaive H(T)", "revokeToken()\nCanonical H(M)", "isRevoked()\n(eth_call)"]
-    gas_vals = [45346, 45348, 0]
+    gas_vals = [45347.4, 45347.4, 0]
     colors = ["#F59E0B", "#10B981", "#3B82F6"]
 
-    bars = ax2.bar(ops, gas_vals, width=0.48, color=colors, edgecolor="#334155")
+    bars = ax2.bar(ops, gas_vals, width=0.46, color=colors, edgecolor="#334155")
     for b, val in zip(bars, gas_vals):
-        lbl = f"{val:,} gas" if val > 0 else "0 gas\n(off-chain call)"
+        lbl = f"{val:,.1f} gas\n(mean, diff = 0)" if val > 0 else "0 gas\n(off-chain eth_call)"
         ax2.text(b.get_x() + b.get_width() / 2, val + 1200, lbl,
-                 ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#1E293B")
+                 ha="center", va="bottom", fontsize=8.3, fontweight="bold", color="#1E293B")
 
-    ax2.set_title("On-Chain EVM Gas Cost (Solidity ^0.8.20)", fontsize=10.5, fontweight="bold", pad=8)
-    ax2.set_ylim(0, 56000)
+    ax2.set_title("On-Chain EVM Gas Cost (Table V, Solidity ^0.8.20)", fontsize=10.3, fontweight="bold", pad=8)
+    ax2.set_ylim(0, 58000)
     ax2.grid(axis="y", linestyle="--", alpha=0.4)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
@@ -237,4 +236,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
