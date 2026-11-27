@@ -115,6 +115,6 @@ Outputs `figures/fig1.png`, `figures/fig2.png`, and `figures/fig3.png` at 300 DP
 
 ## 5. Key Empirical Findings Summary
 
-1. **Lenient Base64Url Decoders**: 6/6 active production libraries in Python, Node.js, and Java accept mutated trailing padding bits in RS256 and ES256 without error (1,500/1,500 valid mutants accepted) as well as ECDSA $(r, -s \pmod n)$ malleable representations (100/100 accepted), while rejecting 100% of genuinely corrupted signatures.
+1. **Lenient Base64Url Decoders**: 6/6 baseline production libraries in Python (`PyJWT 2.8.0`, `Authlib 1.3.0`), Node.js (`jsonwebtoken 9.0.2`, `jose 5.2.2`), and Java (`jjwt 0.12.5`, `nimbus-jose-jwt 9.37.3`) accept mutated trailing padding bits in RS256 and ES256 without error (1,500/1,500 valid mutants accepted) as well as ECDSA $(r, -s \pmod n)$ malleable representations (100/100 accepted), while rejecting 100% of genuinely corrupted signatures. Re-testing `PyJWT 2.15.1` (Nov 2026) shows trailing-bit padding is now rejected (`0/3,360`), while `"="` padding (`320/320`) and ECDSA `s`-flip (`100/100`) remain accepted.
 2. **Decoder Divergence**: Rust's `jsonwebtoken` (v9.3.0) strictly rejects non-zero Base64Url padding bits by default; Go's `golang-jwt` (v5.2.1) is lenient by default but provides `WithStrictDecoding()`.
 3. **Revocation Registry Invariance**: Storing $H(T)$ yields a **100% bypass rate** across non-canonical mutants, whereas storing $h_{\text{canonical}} = H(M)$ achieves **0% bypass rate** with identical `bytes32` on-chain storage.
