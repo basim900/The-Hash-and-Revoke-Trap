@@ -204,8 +204,49 @@ def main():
     else:
         failed_steps.append("Step 7: Equivalence Class Proof")
 
-    # Step 8: Regenerate Academic Figures
-    print_header("Step 8: Academic Figures Generation (300 DPI)")
+    # Step 8: Direct Empirical Validation of Ed25519 (EdDSA)
+    print_header("Step 8: Direct Empirical Validation of Ed25519 (EdDSA)")
+    ok, out, _ = run_cmd(f'"{sys.executable}" ed25519_audit.py "{VECTORS_DIR}" 100',
+                          description="Validating Ed25519 decoder, registry bypass, and Python libraries (1,800 vectors)")
+    if ok:
+        try:
+            ed_data = json.loads(out[out.find("{"):out.rfind("}") + 1])
+            dec = ed_data["decoder_and_registry"]
+            print(f"  - Predicted Class Size:          {dec['predicted_class_size']} (2^4)")
+            print(f"  - Raw Ed25519 Verified:          {dec['raw_ed25519_verified']}/{dec['members_total']}")
+            print(f"  - Distinct Strings / SHA-256:    {dec['distinct_strings']}/{dec['members_total']} | {dec['distinct_sha256']}/{dec['members_total']}")
+            print(f"  - Naive Bypass / Canonical:      {dec['naive_bypass_sha256']}/{dec['members_total'] - dec['tokens']} vs {dec['canonical_bypass_sha256']}/{dec['members_total'] - dec['tokens']}")
+            for lib in ed_data["libraries"]:
+                r = lib["results"]["ed25519/trailing_bits"]
+                eq = lib["results"]["ed25519/eq_padding"]
+                cor = lib["results"]["ed25519/corrupted"]
+                print(f"  - {lib['library']} ({lib['version']}): trailing={r['accepted']}/{r['total']}, '='={eq['accepted']}/{eq['total']}, corrupt_rej={cor['total'] - cor['accepted']}/{cor['total']}")
+        except Exception as exc:
+            print(f"  [!] Failed to parse Ed25519 Python output: {exc}")
+            failed_steps.append("Step 8a: Ed25519 Python Audit")
+    else:
+        failed_steps.append("Step 8a: Ed25519 Python Audit")
+
+    ed_tsv = os.path.join(VECTORS_DIR, "ed25519_vectors.tsv")
+    ok, out, _ = run_cmd(f'node ed25519_audit.mjs "{ed_tsv}"',
+                          description="Auditing Node.js libraries (jose & jsonwebtoken) on Ed25519 vectors")
+    if ok:
+        try:
+            ed_node = json.loads(out[out.find("["):out.rfind("]") + 1])
+            for lib in ed_node:
+                r = lib["results"]["ed25519/trailing_bits"]
+                eq = lib["results"]["ed25519/eq_padding"]
+                cor = lib["results"]["ed25519/corrupted"]
+                note = f" ({lib['note']})" if "note" in lib else ""
+                print(f"  - {lib['library']} ({lib['version']}): trailing={r['accepted']}/{r['total']}, '='={eq['accepted']}/{eq['total']}, corrupt_rej={cor['total'] - cor['accepted']}/{cor['total']}{note}")
+        except Exception as exc:
+            print(f"  [!] Failed to parse Ed25519 Node.js output: {exc}")
+            failed_steps.append("Step 8b: Ed25519 Node.js Audit")
+    else:
+        failed_steps.append("Step 8b: Ed25519 Node.js Audit")
+
+    # Step 9: Regenerate Academic Figures
+    print_header("Step 9: Academic Figures Generation (300 DPI)")
     ok, out, _ = run_cmd(f'"{sys.executable}" figures/figs.py "{FIGURES_DIR}"',
                           description="Rendering publication-grade figures")
     if ok:

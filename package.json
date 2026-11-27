@@ -11,8 +11,9 @@
     "test:sim": "node registry_sim.mjs ./vectors",
     "test:gas": "node gas.cjs ./vectors",
     "test:combined": "python combined_class.py 50",
+    "test:ed25519": "python ed25519_audit.py ./vectors 100 && node ed25519_audit.mjs ./vectors/ed25519_vectors.tsv",
     "test:figures": "python figures/figs.py ./figures",
-    "test:all": "npm run test:vectors && npm run test:node && npm run test:sim && npm run test:gas && npm run test:combined && npm run test:figures"
+    "test:all": "npm run test:vectors && npm run test:node && npm run test:sim && npm run test:gas && npm run test:combined && npm run test:ed25519 && npm run test:figures"
   },
   "dependencies": {
     "ethers": "^6.13.0",

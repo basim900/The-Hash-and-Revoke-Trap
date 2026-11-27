@@ -23,6 +23,8 @@ artifact/
 ├── audit_node.mjs            # Node.js audit script (jsonwebtoken, jose)
 ├── Audit.java                # Java audit script (jjwt 0.12.5, nimbus-jose-jwt 9.37.3)
 ├── combined_class.py         # Mathematical equivalence class proof (|E| = 32 for ES256)
+├── ed25519_audit.py          # Direct Ed25519 (EdDSA) decoder, registry, and Python audit (1,800 vectors)
+├── ed25519_audit.mjs         # Node.js Ed25519 (EdDSA) library audit (jose & jsonwebtoken)
 ├── registry_sim.mjs          # On-chain revocation registry simulation (H(T) vs. H(M))
 ├── RevocationRegistry.sol    # Solidity smart contract for token revocation registry (^0.8.20)
 ├── gas.cjs                   # EVM gas benchmark on local Ganache provider
@@ -104,9 +106,11 @@ node gas.cjs ./vectors
 * `isRevoked(bytes32)` lookup: **0 gas** off-chain (`eth_call`; execution estimate: **23,634 gas**)
 * Canonical fingerprinting overhead: **0 additional on-chain storage/logic overhead** ($H(M)$ is computed off-chain).
 
-### Step 5: Verify Theoretical Equivalence Class & Regenerate Figures
+### Step 5: Verify Equivalence Class, Ed25519 (EdDSA) & Regenerate Figures
 ```bash
 python combined_class.py 50
+python ed25519_audit.py ./vectors 100
+node ed25519_audit.mjs ./vectors/ed25519_vectors.tsv
 python figures/figs.py ./figures
 ```
 Outputs `figures/fig1.png`, `figures/fig2.png`, and `figures/fig3.png` at 300 DPI.
