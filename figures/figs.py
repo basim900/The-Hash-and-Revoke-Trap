@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate 300 DPI publication-grade figures for:
-"The Hash-and-Revoke Trap: Signature Malleability in Hash-Keyed Blockchain Revocation Registries for JSON Web Tokens, and a Canonical Signing-Input Fingerprint"
+"The Hash-and-Revoke Trap: Signature Malleability and Canonical Fingerprinting in Blockchain JSON Web Token Revocation Registries"
 
 Generates:
   - fig1.png: Base64Url padding quantization (ES256 bit layout) & |E| across all 6 algorithms

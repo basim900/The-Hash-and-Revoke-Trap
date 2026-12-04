@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Master Reproduction Script for:
-"The Hash-and-Revoke Trap: Signature Malleability in Hash-Keyed Blockchain Revocation Registries for JSON Web Tokens, and a Canonical Signing-Input Fingerprint"
+"The Hash-and-Revoke Trap: Signature Malleability and Canonical Fingerprinting in Blockchain JSON Web Token Revocation Registries"
 
 This script executes the entire empirical experimental pipeline:
 1. Generates 4,460 test vectors across RS256, ES256, and HS256.
