@@ -58,7 +58,9 @@ jobs:
           cargo run --quiet -- ../vectors/ed25519_vectors.tsv
 
       - name: Run Java JWT audit via Maven
-        run: mvn -q compile exec:java -Dexec.args="./vectors"
+        run: |
+          mvn -B dependency:copy-dependencies -DoutputDirectory=target/deps
+          java -cp "target/deps/*" Audit.java ./vectors
 
       - name: Upload generated figures
         uses: actions/upload-artifact@v4

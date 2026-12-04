@@ -203,18 +203,22 @@ def make_fig3(out_dir):
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
 
-    # Panel B: On-chain gas comparison matching Table V exactly (mean 45,347.4 gas; diff = 0)
+    # Panel B: On-chain gas comparison matching Table V and gas_results.json (45,345.6 vs 45,347.4; range 45,336-45,348)
     ops = ["revokeToken()\nNaive H(T)", "revokeToken()\nCanonical H(M)", "isRevoked()\n(eth_call)"]
-    gas_vals = [45347.4, 45347.4, 0]
+    gas_vals = [45345.6, 45347.4, 0]
     colors = ["#F59E0B", "#10B981", "#3B82F6"]
 
     bars = ax2.bar(ops, gas_vals, width=0.46, color=colors, edgecolor="#334155")
-    for b, val in zip(bars, gas_vals):
-        lbl = f"{val:,.1f} gas\n(mean, diff = 0)" if val > 0 else "0 gas\n(off-chain eth_call)"
+    for idx, (b, val) in enumerate(zip(bars, gas_vals)):
+        if val > 0:
+            note = "(mean; 45,336-45,348)" if idx == 0 else "(mean; +1.8 calldata 0x00)"
+            lbl = f"{val:,.1f} gas\n{note}"
+        else:
+            lbl = "0 gas\n(off-chain eth_call)"
         ax2.text(b.get_x() + b.get_width() / 2, val + 1200, lbl,
-                 ha="center", va="bottom", fontsize=8.3, fontweight="bold", color="#1E293B")
+                 ha="center", va="bottom", fontsize=7.9, fontweight="bold", color="#1E293B")
 
-    ax2.set_title("On-Chain EVM Gas Cost (Table V, Solidity ^0.8.20)", fontsize=10.3, fontweight="bold", pad=8)
+    ax2.set_title("On-Chain EVM Gas Cost (Table V, Solidity 0.8.39)", fontsize=10.3, fontweight="bold", pad=8)
     ax2.set_ylim(0, 58000)
     ax2.grid(axis="y", linestyle="--", alpha=0.4)
     ax2.spines["top"].set_visible(False)
