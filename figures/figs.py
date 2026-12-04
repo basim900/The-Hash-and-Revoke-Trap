@@ -87,12 +87,12 @@ def make_fig1(out_dir):
              ha="center", va="center", fontsize=9.5, fontweight="bold", color="#1E293B")
     ax1.text(start_x + 3.05 * (bit_w + 0.05), 1.18,
              "2^4 = 16 distinct encodings decode to the same 64-byte signature (Ed25519 & ES256).\n"
-             "Including ECDSA (r, n - s) algebraic malleability yields |E| = 2 x 16 = 32 valid ES256 tokens.",
+             "Including ECDSA (r, \u2113 - s) algebraic malleability yields |E| = 2 x 16 = 32 valid ES256 tokens.",
              ha="center", va="center", fontsize=8.8, color="#991B1B",
              bbox=dict(boxstyle="round,pad=0.35", fc="#FEF2F2", ec="#FCA5A5"))
 
     # Bottom panel: Padding bits P and equivalence class size across all 6 algorithms (Table II)
-    algs = ["RS256\n(256 B)", "RS3072\n(384 B)", "RS4096\n(512 B)", "ES256\n(64 B)", "Ed25519\n(64 B)", "HS256\n(32 B)"]
+    algs = ["RS256-2048\n(256 B)", "RS256-3072\n(384 B)", "RS256-4096\n(512 B)", "ES256\n(64 B)", "Ed25519\n(64 B)", "HS256\n(32 B)"]
     pad_bits = [4, 0, 2, 4, 4, 2]
     b64_variants = [2 ** p for p in pad_bits]
     total_classes = [16, 1, 4, 32, 16, 4]
@@ -144,7 +144,7 @@ def make_fig2(out_dir):
          fc="#FEF3C7", ec="#D97706", fw="bold")
 
     _box(ax, 0.4, 0.8, 2.7, 1.25,
-         "3. Attacker Mutates T -> T'\nFlip trailing pad bits or (r, n-s)\nNo private key required",
+         "3. Attacker Mutates T -> T'\nFlip trailing pad bits or (r, \u2113-s)\nNo private key required",
          fc="#FEE2E2", ec="#DC2626", fw="bold")
 
     _box(ax, 4.0, 0.8, 2.6, 1.25,
@@ -177,8 +177,8 @@ def make_fig3(out_dir):
 
     # Panel A: Bypass rate comparison across all evaluated malleable classes including Ed25519
     categories = [
-        "RS2048\n(pad bits)",
-        "RS4096\n(pad bits)",
+        "RS256-2048\n(pad bits)",
+        "RS256-4096\n(pad bits)",
         "ES256\n(pad bits)",
         "ES256\n(s-flip)",
         "Ed25519\n(pad bits)",
@@ -196,10 +196,10 @@ def make_fig3(out_dir):
 
     ax1.set_title("Registry-Level Bypass Rate (%)", fontsize=10.3, fontweight="bold", pad=8)
     ax1.set_xticks(list(x))
-    ax1.set_xticklabels(categories, fontsize=7.8)
-    ax1.set_ylim(0, 118)
+    ax1.set_xticklabels(categories, fontsize=7.5)
+    ax1.set_ylim(0, 134)
     ax1.grid(axis="y", linestyle="--", alpha=0.4)
-    ax1.legend(loc="center right", fontsize=8.5)
+    ax1.legend(loc="upper center", ncol=2, frameon=True, fontsize=8.5)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
 

@@ -1,0 +1,12 @@
+{
+  "algorithm": "ES256 (P-256)",
+  "tokens": 50,
+  "predicted_class_size_per_token": 32,
+  "class_size_matched_all_tokens": true,
+  "total_members": 1600,
+  "members_verified": "1600/1600",
+  "distinct_token_strings": "1600/1600",
+  "distinct_naive_SHA256_digests": "1600/1600",
+  "distinct_naive_Keccak256_digests": "1600/1600",
+  "tokens_whose_canonical_fingerprint_is_a_singleton": "50/50"
+}

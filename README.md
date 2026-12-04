@@ -15,8 +15,9 @@ artifact/
 ├── LICENSE                   # MIT License
 ├── README.md                 # Documentation & reproduction guide
 ├── reproduce.py              # One-command master reproduction pipeline
-├── requirements.txt          # Python dependencies
-├── package.json              # Node.js dependencies and npm scripts
+├── requirements.txt          # Pinned Python dependencies (Nov 2026 CI / Ed25519 suite)
+├── requirements-baseline.txt # Pinned Python dependencies for original Table III baseline
+├── package.json              # Pinned Node.js dependencies and npm scripts
 ├── pom.xml                   # Maven configuration for Java audit (jjwt & nimbus-jose-jwt)
 ├── gen_vectors.py            # Generates 4,460 language-neutral test vectors (RS256, ES256, HS256)
 ├── audit_python.py           # Python audit script (PyJWT, Authlib)
@@ -31,6 +32,9 @@ artifact/
 ├── gas.cjs                   # EVM gas benchmark on local Ganache provider
 ├── audit_results.json        # Reference audit results across tested production libraries
 ├── result_registry.json      # Reference bypass evaluation and microbenchmark timing data
+├── gas_results.json          # Reference EVM gas benchmark results (Ganache + solc 0.8.39)
+├── ed25519_results.json      # Reference Ed25519 (EdDSA) audit results (Python, Node.js, Go)
+├── combined_class_results.json # Reference 50-token ES256 equivalence-class verification output
 └── figures/
     ├── figs.py               # Generates 300 DPI fig1.png, fig2.png, fig3.png
     ├── fig1.png              # Figure 1: Base64Url padding quantization and bit layout
@@ -53,8 +57,9 @@ artifact/
 ### Install Dependencies
 ```bash
 pip install -r requirements.txt
-npm install
+npm ci --ignore-scripts
 ```
+*(To reproduce the original Table III baseline counts for `PyJWT 2.8.0` and `Authlib 1.3.0`, install from `requirements-baseline.txt`.)*
 
 ---
 

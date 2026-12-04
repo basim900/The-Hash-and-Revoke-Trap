@@ -1,0 +1,193 @@
+{
+  "algorithm": "EdDSA (Ed25519)",
+  "total_vectors": 1800,
+  "decoder_and_registry_sha256": {
+    "tokens": 100,
+    "predicted_class_size": 16,
+    "members_total": 1600,
+    "raw_ed25519_verified": 1600,
+    "distinct_strings": 1600,
+    "distinct_sha256": 1600,
+    "distinct_keccak256": 1600,
+    "canonical_singletons": 100,
+    "naive_bypass_sha256": 1500,
+    "canonical_bypass_sha256": 0
+  },
+  "registry_keccak256": {
+    "class_members": 1600,
+    "distinct_keccak256": 1600,
+    "naive_bypass_keccak256": 1500,
+    "canonical_bypass_keccak256": 0
+  },
+  "libraries": [
+    {
+      "language": "Python",
+      "runtime": "3.14.6",
+      "library": "PyJWT",
+      "version": "2.15.1",
+      "results": {
+        "ed25519/original": {
+          "accepted": 100,
+          "total": 100
+        },
+        "ed25519/trailing_bits": {
+          "accepted": 0,
+          "total": 1500
+        },
+        "ed25519/eq_padding": {
+          "accepted": 100,
+          "total": 100
+        },
+        "ed25519/corrupted": {
+          "accepted": 0,
+          "total": 100
+        }
+      }
+    },
+    {
+      "language": "Python",
+      "runtime": "3.14.6",
+      "library": "Authlib",
+      "version": "1.9.9",
+      "results": {
+        "ed25519/original": {
+          "accepted": 100,
+          "total": 100
+        },
+        "ed25519/trailing_bits": {
+          "accepted": 1500,
+          "total": 1500
+        },
+        "ed25519/eq_padding": {
+          "accepted": 100,
+          "total": 100
+        },
+        "ed25519/corrupted": {
+          "accepted": 0,
+          "total": 100
+        }
+      }
+    },
+    {
+      "language": "Python",
+      "runtime": "3.14.6",
+      "library": "joserfc",
+      "version": "1.8.0",
+      "results": {
+        "ed25519/original": {
+          "accepted": 100,
+          "total": 100
+        },
+        "ed25519/trailing_bits": {
+          "accepted": 0,
+          "total": 1500
+        },
+        "ed25519/eq_padding": {
+          "accepted": 0,
+          "total": 100
+        },
+        "ed25519/corrupted": {
+          "accepted": 0,
+          "total": 100
+        }
+      }
+    },
+    {
+      "language": "Node.js",
+      "runtime": "v24.16.0",
+      "library": "jose",
+      "version": "5.10.0",
+      "results": {
+        "ed25519/original": {
+          "accepted": 100,
+          "total": 100
+        },
+        "ed25519/trailing_bits": {
+          "accepted": 1500,
+          "total": 1500
+        },
+        "ed25519/eq_padding": {
+          "accepted": 100,
+          "total": 100
+        },
+        "ed25519/corrupted": {
+          "accepted": 0,
+          "total": 100
+        }
+      }
+    },
+    {
+      "language": "Node.js",
+      "runtime": "v24.16.0",
+      "library": "jsonwebtoken",
+      "version": "9.0.3",
+      "results": {
+        "ed25519/original": {
+          "accepted": 0,
+          "total": 100
+        },
+        "ed25519/trailing_bits": {
+          "accepted": 0,
+          "total": 1500
+        },
+        "ed25519/eq_padding": {
+          "accepted": 0,
+          "total": 100
+        },
+        "ed25519/corrupted": {
+          "accepted": 0,
+          "total": 100
+        }
+      },
+      "note": "Unsupported or rejected originals: Unknown key type \"ed25519\"."
+    },
+    {
+      "language": "Go",
+      "library": "golang-jwt (default)",
+      "results": {
+        "ed25519/corrupted": {
+          "accepted": 0,
+          "total": 100
+        },
+        "ed25519/eq_padding": {
+          "accepted": 0,
+          "total": 100
+        },
+        "ed25519/original": {
+          "accepted": 100,
+          "total": 100
+        },
+        "ed25519/trailing_bits": {
+          "accepted": 1500,
+          "total": 1500
+        }
+      },
+      "runtime": "go1.27.3",
+      "version": "v5.2.1"
+    },
+    {
+      "language": "Go",
+      "library": "golang-jwt (WithStrictDecoding)",
+      "results": {
+        "ed25519/corrupted": {
+          "accepted": 0,
+          "total": 100
+        },
+        "ed25519/eq_padding": {
+          "accepted": 0,
+          "total": 100
+        },
+        "ed25519/original": {
+          "accepted": 100,
+          "total": 100
+        },
+        "ed25519/trailing_bits": {
+          "accepted": 0,
+          "total": 1500
+        }
+      },
+      "runtime": "go1.27.3",
+      "version": "v5.2.1"
+    }
+  ]
+}
