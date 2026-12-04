@@ -62,6 +62,11 @@ jobs:
           mvn -B dependency:copy-dependencies -DoutputDirectory=target/deps
           java -cp "target/deps/*" Audit.java ./vectors
 
+      - name: Run Ed25519 S + l audit and E2E PoC
+        run: |
+          python ed25519_sl_audit.py ./vectors 100
+          node poc_e2e.mjs 20
+
       - name: Upload generated figures
         uses: actions/upload-artifact@v4
         with:

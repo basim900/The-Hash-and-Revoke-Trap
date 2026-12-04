@@ -26,7 +26,10 @@ artifact/
 ├── combined_class.py         # Mathematical equivalence class proof (|E| = 32 for ES256)
 ├── ed25519_audit.py          # Direct Ed25519 (EdDSA) decoder, registry, and Python audit (PyJWT, Authlib, joserfc)
 ├── ed25519_audit.mjs         # Node.js Ed25519 (EdDSA) library audit (jose & jsonwebtoken)
+├── ed25519_sl_audit.py       # Ed25519 S + l canonical-scalar test (Python, Node.js, Go)
+├── ed25519_sl_audit.mjs      # Node.js Ed25519 S + l verifier check (jose)
 ├── ed25519_crosslang/        # Cross-language Ed25519 audits for Go (golang-jwt) & Rust (jsonwebtoken)
+├── poc_e2e.mjs               # End-to-end PoC (jose ES256 + RevocationRegistry on Ganache)
 ├── registry_sim.mjs          # On-chain revocation registry simulation (H(T) vs. H(M))
 ├── RevocationRegistry.sol    # Solidity smart contract for token revocation registry (^0.8.20)
 ├── gas.cjs                   # EVM gas benchmark on local Ganache provider
@@ -34,6 +37,8 @@ artifact/
 ├── result_registry.json      # Reference bypass evaluation and microbenchmark timing data
 ├── gas_results.json          # Reference EVM gas benchmark results (Ganache + solc 0.8.39)
 ├── ed25519_results.json      # Reference Ed25519 (EdDSA) audit results (Python, Node.js, Go)
+├── ed25519_sl_results.json   # Reference Ed25519 S + l canonical-scalar test results
+├── poc_e2e_results.json      # Reference end-to-end PoC results (jose + RevocationRegistry)
 ├── combined_class_results.json # Reference 50-token ES256 equivalence-class verification output
 └── figures/
     ├── figs.py               # Generates 300 DPI fig1.png, fig2.png, fig3.png

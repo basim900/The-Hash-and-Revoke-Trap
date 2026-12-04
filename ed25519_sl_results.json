@@ -1,0 +1,120 @@
+{
+  "test": "Ed25519 signatures with the scalar S replaced by S + l",
+  "l": "7237005577332262213973186563042994240857116359379907606001950938285454250989",
+  "tokens": 100,
+  "total_vectors": 200,
+  "libraries": [
+    {
+      "language": "Python",
+      "runtime": "3.14.6",
+      "library": "cryptography (OpenSSL raw Ed25519)",
+      "version": "49.0.0",
+      "results": {
+        "original": {
+          "accepted": 100,
+          "total": 100
+        },
+        "s_plus_l": {
+          "accepted": 0,
+          "total": 100
+        }
+      }
+    },
+    {
+      "language": "Python",
+      "runtime": "3.14.6",
+      "library": "PyJWT",
+      "version": "2.15.1",
+      "results": {
+        "original": {
+          "accepted": 100,
+          "total": 100
+        },
+        "s_plus_l": {
+          "accepted": 0,
+          "total": 100
+        }
+      }
+    },
+    {
+      "language": "Python",
+      "runtime": "3.14.6",
+      "library": "Authlib",
+      "version": "1.9.9",
+      "results": {
+        "original": {
+          "accepted": 100,
+          "total": 100
+        },
+        "s_plus_l": {
+          "accepted": 0,
+          "total": 100
+        }
+      }
+    },
+    {
+      "language": "Python",
+      "runtime": "3.14.6",
+      "library": "joserfc",
+      "version": "1.8.0",
+      "results": {
+        "original": {
+          "accepted": 100,
+          "total": 100
+        },
+        "s_plus_l": {
+          "accepted": 0,
+          "total": 100
+        }
+      }
+    },
+    {
+      "language": "Node.js",
+      "runtime": "v24.16.0",
+      "library": "jose",
+      "version": "5.10.0",
+      "results": {
+        "original": {
+          "accepted": 100,
+          "total": 100
+        },
+        "s_plus_l": {
+          "accepted": 0,
+          "total": 100
+        }
+      }
+    },
+    {
+      "language": "Go",
+      "library": "golang-jwt (default)",
+      "results": {
+        "original": {
+          "accepted": 100,
+          "total": 100
+        },
+        "s_plus_l": {
+          "accepted": 0,
+          "total": 100
+        }
+      },
+      "runtime": "go1.27.3",
+      "version": "v5.2.1"
+    },
+    {
+      "language": "Go",
+      "library": "golang-jwt (WithStrictDecoding)",
+      "results": {
+        "original": {
+          "accepted": 100,
+          "total": 100
+        },
+        "s_plus_l": {
+          "accepted": 0,
+          "total": 100
+        }
+      },
+      "runtime": "go1.27.3",
+      "version": "v5.2.1"
+    }
+  ]
+}

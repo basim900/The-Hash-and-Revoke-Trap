@@ -1,0 +1,13 @@
+{
+  "test": "End-to-end: jose (ES256) + RevocationRegistry on an in-process EVM (ganache, merge hardfork)",
+  "jose": "5.10.0",
+  "node": "v24.16.0",
+  "tokens": 20,
+  "variants_per_token": 16,
+  "originals_rejected_naive": 20,
+  "originals_rejected_fingerprint": 20,
+  "variants_total": 320,
+  "variants_with_valid_signature": 320,
+  "accepted_naive_registry": 320,
+  "accepted_fingerprint_registry": 0
+}
